@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+
 import 'signup_screen.dart';
+import 'login_screen.dart';
 
 class WelcomeScreen extends StatelessWidget {
   const WelcomeScreen({super.key});
@@ -11,11 +13,7 @@ class WelcomeScreen extends StatelessWidget {
         width: double.infinity,
         decoration: const BoxDecoration(
           gradient: LinearGradient(
-            colors: [
-              Color(0xFF101827),
-              Color(0xFF172D46),
-              Color(0xFF1D4E89),
-            ],
+            colors: [Color(0xFF101827), Color(0xFF172D46), Color(0xFF1D4E89)],
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
           ),
@@ -61,10 +59,7 @@ class WelcomeScreen extends StatelessWidget {
 
                 const Text(
                   'Conversations, instantly.',
-                  style: TextStyle(
-                    fontSize: 16,
-                    color: Colors.white70,
-                  ),
+                  style: TextStyle(fontSize: 16, color: Colors.white70),
                 ),
 
                 const Spacer(flex: 2),
@@ -110,7 +105,7 @@ class WelcomeScreen extends StatelessWidget {
                       Navigator.push(
                         context,
                         MaterialPageRoute(
-                          builder: (context) => const LoginPlaceholder(),
+                          builder: (context) => const LoginScreen(),
                         ),
                       );
                     },
@@ -132,10 +127,7 @@ class WelcomeScreen extends StatelessWidget {
 
                 const Text(
                   'Simple. Private. Real-time.',
-                  style: TextStyle(
-                    color: Colors.white54,
-                    fontSize: 13,
-                  ),
+                  style: TextStyle(color: Colors.white54, fontSize: 13),
                 ),
 
                 const SizedBox(height: 12),
@@ -148,16 +140,4 @@ class WelcomeScreen extends StatelessWidget {
   }
 }
 
-// Temporary login page until we implement login properly.
-class LoginPlaceholder extends StatelessWidget {
-  const LoginPlaceholder({super.key});
 
-  @override
-  Widget build(BuildContext context) {
-    return const Scaffold(
-      body: Center(
-        child: Text('Login screen coming next'),
-      ),
-    );
-  }
-}
