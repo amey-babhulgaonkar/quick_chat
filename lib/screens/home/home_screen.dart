@@ -13,15 +13,19 @@ class HomeScreen extends StatefulWidget {
 
 class _HomeScreenState extends State<HomeScreen> {
   Future<void> _logout() async {
+  try {
     await FirebaseAuth.instance.signOut();
+    debugPrint('Logout successful');
+  } catch (e) {
+    debugPrint('Logout failed: $e');
   }
+}
 
-  @override
   final database = FirebaseDatabase.instanceFor(
     app: Firebase.app(),
     databaseURL: 'https://quick-chat-2039a-default-rtdb.asia-southeast1.firebasedatabase.app',
   );
-  final currentUser = FirebaseAuth.instance.currentUser;
+  User? get currentUser => FirebaseAuth.instance.currentUser;
   @override
   Widget build(BuildContext context) {
     return Scaffold(

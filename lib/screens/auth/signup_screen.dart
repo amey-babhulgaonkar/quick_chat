@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_database/firebase_database.dart';
 import 'package:firebase_core/firebase_core.dart';
-import 'package:quick_chat/screens/home/home_screen.dart';
 import 'package:quick_chat/components/app_button.dart';
 import 'package:quick_chat/components/app_text_field.dart';
 
@@ -67,11 +66,7 @@ class _SignupScreenState extends State<SignupScreen> {
 
       if (!mounted) return;
 
-      Navigator.pushAndRemoveUntil(
-        context,
-        MaterialPageRoute(builder: (context) => const HomeScreen()),
-        (route) => false,
-      );
+      Navigator.pop(context);
     } on FirebaseAuthException catch (e) {
       debugPrint('AUTHENTICATION ERROR: ${e.code} - ${e.message}');
 
