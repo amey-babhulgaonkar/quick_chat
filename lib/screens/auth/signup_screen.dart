@@ -3,6 +3,8 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_database/firebase_database.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:quick_chat/screens/home/home_screen.dart';
+import 'package:quick_chat/components/app_button.dart';
+import 'package:quick_chat/components/app_text_field.dart';
 
 class SignupScreen extends StatefulWidget {
   const SignupScreen({super.key});
@@ -65,13 +67,11 @@ class _SignupScreenState extends State<SignupScreen> {
 
       if (!mounted) return;
 
-Navigator.pushAndRemoveUntil(
-  context,
-  MaterialPageRoute(
-    builder: (context) => const HomeScreen(),
-  ),
-  (route) => false,
-);
+      Navigator.pushAndRemoveUntil(
+        context,
+        MaterialPageRoute(builder: (context) => const HomeScreen()),
+        (route) => false,
+      );
     } on FirebaseAuthException catch (e) {
       debugPrint('AUTHENTICATION ERROR: ${e.code} - ${e.message}');
 
@@ -156,13 +156,10 @@ Navigator.pushAndRemoveUntil(
                   const SizedBox(height: 32),
 
                   // Full Name
-                  TextFormField(
+                  AppTextField(
+                    label: 'Full Name',
+                    hint: 'Enter your full name',
                     controller: _nameController,
-                    style: const TextStyle(color: Colors.white),
-                    decoration: const InputDecoration(
-                      labelText: 'Full Name',
-                      border: OutlineInputBorder(),
-                    ),
                     validator: (value) {
                       if (value == null || value.trim().isEmpty) {
                         return 'Please enter your name';
@@ -174,14 +171,11 @@ Navigator.pushAndRemoveUntil(
                   const SizedBox(height: 16),
 
                   // Mobile Number
-                  TextFormField(
+                  AppTextField(
+                    label: 'Mobile Number',
+                    hint: 'Enter your mobile number',
                     controller: _mobileController,
                     keyboardType: TextInputType.phone,
-                    style: const TextStyle(color: Colors.white),
-                    decoration: const InputDecoration(
-                      labelText: 'Mobile Number',
-                      border: OutlineInputBorder(),
-                    ),
                     validator: (value) {
                       if (value == null || value.trim().isEmpty) {
                         return 'Please enter your mobile number';
@@ -196,14 +190,11 @@ Navigator.pushAndRemoveUntil(
                   const SizedBox(height: 16),
 
                   // Email
-                  TextFormField(
+                  AppTextField(
+                    label: 'Email',
+                    hint: 'Enter your email',
                     controller: _emailController,
                     keyboardType: TextInputType.emailAddress,
-                    style: const TextStyle(color: Colors.white),
-                    decoration: const InputDecoration(
-                      labelText: 'Email',
-                      border: OutlineInputBorder(),
-                    ),
                     validator: (value) {
                       if (value == null || value.trim().isEmpty) {
                         return 'Please enter your email';
@@ -218,14 +209,11 @@ Navigator.pushAndRemoveUntil(
                   const SizedBox(height: 16),
 
                   // Password
-                  TextFormField(
+                  AppTextField(
+                    label: 'Password',
+                    hint: 'Enter your password',
                     controller: _passwordController,
-                    obscureText: true,
-                    style: const TextStyle(color: Colors.white),
-                    decoration: const InputDecoration(
-                      labelText: 'Password',
-                      border: OutlineInputBorder(),
-                    ),
+                    isPassword: true,
                     validator: (value) {
                       if (value == null || value.length < 6) {
                         return 'Password must be at least 6 characters';
@@ -237,18 +225,10 @@ Navigator.pushAndRemoveUntil(
                   const SizedBox(height: 24),
 
                   // Signup button
-                  ElevatedButton(
-                    onPressed: _isLoading ? null : _signUp,
-                    child: _isLoading
-                        ? const SizedBox(
-                            height: 20,
-                            width: 20,
-                            child: CircularProgressIndicator(
-                              color: Colors.white,
-                              strokeWidth: 2,
-                            ),
-                          )
-                        : const Text('Create Account'),
+                  AppButton(
+                    text: 'Create Account',
+                    onPressed: _signUp,
+                    isLoading: _isLoading,
                   ),
                 ],
               ),

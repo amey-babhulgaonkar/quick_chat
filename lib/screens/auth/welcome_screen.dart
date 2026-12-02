@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import 'signup_screen.dart';
 import 'login_screen.dart';
+import '../../components/app_button.dart';
 
 class WelcomeScreen extends StatelessWidget {
   const WelcomeScreen({super.key});
@@ -64,35 +65,21 @@ class WelcomeScreen extends StatelessWidget {
 
                 const Spacer(flex: 2),
 
-                // Create account button
-                SizedBox(
-                  width: double.infinity,
-                  height: 56,
-                  child: ElevatedButton(
-                    onPressed: () {
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (context) => const SignupScreen(),
-                        ),
-                      );
-                    },
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: const Color(0xFF60A5FA),
-                      foregroundColor: Colors.white,
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(16),
-                      ),
-                    ),
-                    child: const Text(
-                      'Create Account',
-                      style: TextStyle(
-                        fontSize: 16,
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
-                  ),
-                ),
+                // button component
+                AppButton(
+  text: 'Create Account',
+  height: 56,
+  borderRadius: 16,
+  backgroundColor: const Color(0xFF60A5FA),
+  onPressed: () {
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (context) => const SignupScreen(),
+      ),
+    );
+  },
+),
 
                 const SizedBox(height: 16),
 
