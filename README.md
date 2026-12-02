@@ -1,110 +1,73 @@
+# Quick Chat
 
-# Quick Chat 💬
+Quick Chat is a real-time messaging application built using Flutter and Firebase. It allows users to create accounts, view other registered users and chat with them.
 
-A real-time, one-to-one messaging application built using **Flutter** and **Firebase**.
-
-Quick Chat aims to provide a simple and clean messaging experience where users can create accounts, discover other registered users, and communicate through real-time private conversations.
-
-## 🚀 Tech Stack
-
-- **Flutter** — Cross-platform UI development
-- **Dart** — Application programming language
-- **Firebase Authentication** — Email and password authentication
-- **Firebase Realtime Database** — Real-time data storage and messaging
-- **Firebase Security Rules** — Access control and data security
-
-## ✨ Planned Features
+## Features
 
 - User registration and login
-- Profile creation with name, mobile number, and email
-- User list excluding the currently logged-in user
+- Persistent user authentication
+- View registered users
 - One-to-one real-time messaging
-- Send and receive messages in real time
-- Edit and delete own messages
-- Authentication state persistence
-- Secure access to conversations
-- Input validation and error handling
+- Edit sent messages
+- Delete sent messages
 
-## 🏗️ Architecture
+## Technologies Used
 
-Quick Chat follows a simple architecture:
+- Flutter
+- Dart
+- Firebase Authentication
+- Firebase Realtime Database
 
-- **Flutter frontend:** Handles UI, navigation, and user interaction.
-- **Firebase Authentication:** Manages user identity and authentication.
-- **Firebase Realtime Database:** Stores user profiles, conversations, and messages.
-- **Firebase Security Rules:** Restricts access to authenticated users and authorized conversation participants.
-
-## 🛠️ Setup & Installation
+## Getting Started
 
 ### Prerequisites
 
-- Flutter SDK installed
-- Dart SDK
+- Flutter SDK
 - Android Studio or VS Code
-- Firebase project
+- A Firebase project
 
-### Clone the repository
+### Installation
+
+1. Clone the repository:
+
+   ```bash
+   git clone <repository-url>
+   ```
+
+2. Navigate to the project directory:
+
+   ```bash
+   cd quick_chat
+   ```
+
+3. Install dependencies:
+
+   ```bash
+   flutter pub get
+   ```
+
+4. Configure Firebase for the application.
+
+5. Run the application:
+
+   ```bash
+   flutter run
+   ```
+
+## Building APK
+
+To generate the release APK, run:
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/quick_chat.git
-cd quick_chat
+flutter build apk --release
 ```
 
-### Install dependencies
+The APK will be available at:
 
-```bash
-flutter pub get
+```text
+build/app/outputs/flutter-apk/app-release.apk
 ```
 
-### Firebase Configuration
+## Author
 
-This project uses Firebase.
-
-1. Create a Firebase project.
-2. Register your Android app in Firebase.
-3. Configure Firebase Authentication with Email/Password.
-4. Create a Firebase Realtime Database.
-5. Configure FlutterFire:
-
-```bash
-flutterfire configure
-```
-
-6. Add your Firebase configuration files as required.
-
-### Run the application
-
-```bash
-flutter run
-```
-
-## 🔒 Security
-
-- Passwords are managed by Firebase Authentication.
-- User access is controlled using Firebase Security Rules.
-- Users should only access conversations in which they are participants.
-- Users should only be able to edit or delete their own messages.
-
-## 📌 Project Scope
-
-This project focuses on basic one-to-one messaging.
-
-The following are intentionally outside the current scope:
-
-- Group chats
-- File or media sharing
-- Push notifications
-- Read receipts
-- Typing indicators
-- Reactions
-
-## 📈 Project Status
-
-🚧 **Currently under development**
-
-Features are being implemented incrementally.
-
-## 👨‍💻 Author
-
-Developed as an internship assignment project.
->>>>>>> db76b29911bb36bd76bda8973299adea96c34ea8
+Amey
