@@ -126,10 +126,35 @@ class _ChatScreenState extends State<ChatScreen> {
                       message.value as Map,
                     );
 
-                    return ListTile(
-                      title: Text(
-                        data['text'] ?? '',
-                        style: const TextStyle(color: Colors.white),
+                    final isMe = data['senderId'] == currentUserId;
+
+                    return Align(
+                      alignment: isMe
+                          ? Alignment.centerRight
+                          : Alignment.centerLeft,
+                      child: Container(
+                        margin: const EdgeInsets.symmetric(
+                          horizontal: 12,
+                          vertical: 5,
+                        ),
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 16,
+                          vertical: 10,
+                        ),
+                        constraints: const BoxConstraints(maxWidth: 280),
+                        decoration: BoxDecoration(
+                          color: isMe
+                              ? const Color(0xFF60A5FA)
+                              : const Color(0xFF263956),
+                          borderRadius: BorderRadius.circular(16),
+                        ),
+                        child: Text(
+                          data['text'] ?? '',
+                          style: const TextStyle(
+                            color: Colors.white,
+                            fontSize: 15,
+                          ),
+                        ),
                       ),
                     );
                   }).toList(),
